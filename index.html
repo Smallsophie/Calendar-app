@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>iOS-style Calendar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Top Nav -->
+      <header class="nav">
+        <button
+          class="nav-btn"
+          id="backBtn"
+          aria-label="Back"
+          style="visibility: hidden"
+        >
+          ‹
+        </button>
+
+        <div class="nav-title">
+          <div class="nav-title-main" id="titleMain">Calendar</div>
+          <div class="nav-title-sub" id="titleSub"></div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="pill" id="monthBtn">Month</button>
+          <button class="pill" id="weekBtn">Week</button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="content">
+        <!-- Month View -->
+        <section id="monthView" class="view">
+          <div class="month-header">
+            <button class="icon-btn" id="prevMonth" aria-label="Previous month">
+              ‹
+            </button>
+            <div class="month-label" id="monthLabel"></div>
+            <button class="icon-btn" id="nextMonth" aria-label="Next month">
+              ›
+            </button>
+          </div>
+
+          <div class="weekday-row">
+            <div>S</div>
+            <div>M</div>
+            <div>T</div>
+            <div>W</div>
+            <div>T</div>
+            <div>F</div>
+            <div>S</div>
+          </div>
+
+          <div class="month-grid" id="monthGrid"></div>
+
+          <div class="hint">Tap a day to open day schedule</div>
+        </section>
+
+        <!-- Day View -->
+        <section id="dayView" class="view" style="display: none">
+          <div class="day-top">
+            <div class="day-date" id="dayDate"></div>
+            <button class="add-btn" id="addEventBtn">＋ Add</button>
+          </div>
+
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <!-- Week View -->
+        <section id="weekView" class="view" style="display: none">
+          <div class="week-top">
+            <div class="week-range" id="weekRange"></div>
+          </div>
+
+          <div class="week-grid" id="weekGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal Sheet -->
+    <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true">
+      <div
+        class="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheetTitle"
+      >
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <div class="sheet-title" id="sheetTitle">New Event</div>
+          <button class="sheet-close" id="closeSheet" aria-label="Close">
+            ✕
+          </button>
+        </div>
+
+        <div class="sheet-body">
+          <label class="field">
+            <span class="field-label">Title</span>
+            <input
+              id="eventTitle"
+              type="text"
+              placeholder="e.g. Study session"
+            />
+          </label>
+
+          <div class="row">
+            <label class="field half">
+              <span class="field-label">Time</span>
+              <input id="eventTime" type="time" />
+            </label>
+
+            <label class="field half">
+              <span class="field-label">Color</span>
+              <input id="eventColor" type="color" value="#a855f7" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Reminder</span>
+            <select id="reminderTime">
+              <option value="0">None</option>
+              <option value="5">5 minutes before</option>
+              <option value="15">15 minutes before</option>
+              <option value="60">1 hour before</option>
+            </select>
+          </label>
+
+          <button class="primary" id="saveEvent">Save Event</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
